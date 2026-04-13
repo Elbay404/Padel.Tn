@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CustomCursor } from './components/ui/CustomCursor'
+import { PreferencesSync } from './components/layout/PreferencesSync'
 import { Navbar } from './components/ui/Navbar'
 import { Footer } from './components/ui/Footer'
 import { PageShell } from './components/layout/PageShell'
@@ -13,19 +14,22 @@ import { Booking } from './pages/Booking'
 import { FindMatch } from './pages/FindMatch'
 import { MyReservations } from './pages/MyReservations'
 import { Contact } from './pages/Contact'
+import { usePreferencesStore } from './store/usePreferencesStore'
 
 const SESSION_KEY = 'arena_tn_loaded_session'
 
 function AnimatedRoutes() {
   const location = useLocation()
+  const reducedMotion = usePreferencesStore((s) => s.reducedMotion)
+  const t = reducedMotion ? { duration: 0 } : { duration: 0.4, ease: [0.22, 1, 0.36, 1] as const }
   return (
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, x: 40 }}
+        initial={reducedMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
         animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -40 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -40 }}
+        transition={t}
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
@@ -61,6 +65,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <PreferencesSync />
       <CustomCursor />
       <PageShell>
         {!booted ? <LoadingScreen onComplete={finishBoot} /> : <AppInner />}

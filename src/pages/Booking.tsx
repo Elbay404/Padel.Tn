@@ -9,6 +9,11 @@ import { TimeSlots } from '../components/booking/TimeSlots'
 import { DurationPicker } from '../components/booking/DurationPicker'
 import { PriceDisplay } from '../components/booking/PriceDisplay'
 import { PaymentMethodPicker, paymentMethodLabel } from '../components/booking/PaymentMethodPicker'
+import {
+  BookingClientFields,
+  validateBookingClient,
+  type ClientFieldErrors,
+} from '../components/booking/BookingClientFields'
 import type { PaymentMethod } from '../store/useStore'
 import { Modal } from '../components/ui/Modal'
 import { fireBookingConfetti } from '../components/animations/ConfettiBlast'
@@ -28,7 +33,11 @@ export function Booking() {
   const [players, setPlayers] = useState(4)
   const [btn, setBtn] = useState<BtnPhase>('idle')
   const [modal, setModal] = useState(false)
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card')
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('stadium')
+  const [clientFullName, setClientFullName] = useState('')
+  const [clientEmail, setClientEmail] = useState('')
+  const [clientPhone, setClientPhone] = useState('')
+  const [clientErrors, setClientErrors] = useState<ClientFieldErrors>({})
 
   const booked = useMemo(() => new Set(court?.bookedSlots ?? []), [court])
 
@@ -55,6 +64,12 @@ export function Booking() {
 
   const confirm = () => {
     if (!slots.length) return
+    const v = validateBookingClient({ clientFullName, clientEmail, clientPhone })
+    if (v) {
+      setClientErrors(v)
+      return
+    }
+    setClientErrors({})
     setBtn('loading')
     setTimeout(() => {
       setBtn('success')
@@ -67,6 +82,9 @@ export function Booking() {
         players,
         price,
         paymentMethod,
+        clientFullName: clientFullName.trim(),
+        clientEmail: clientEmail.trim(),
+        clientPhone: clientPhone.trim(),
       })
       setTimeout(() => {
         setModal(true)
@@ -177,13 +195,6 @@ export function Booking() {
             <DurationPicker value={duration} onChange={setDuration} />
           </div>
 
-          <div>
-            <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.3em] text-[var(--text)]/45">
-              Payment method
-            </p>
-            <PaymentMethodPicker value={paymentMethod} onChange={setPaymentMethod} />
-          </div>
-
           <div className="flex items-center justify-between gap-4">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.3em] text-[var(--text)]/45">
               Players
@@ -216,6 +227,32 @@ export function Booking() {
                 +
               </motion.button>
             </div>
+          </div>
+
+          <BookingClientFields
+            clientFullName={clientFullName}
+            clientEmail={clientEmail}
+            clientPhone={clientPhone}
+            onFullName={(v) => {
+              setClientFullName(v)
+              if (clientErrors.clientFullName) setClientErrors((e) => ({ ...e, clientFullName: undefined }))
+            }}
+            onEmail={(v) => {
+              setClientEmail(v)
+              if (clientErrors.clientEmail) setClientErrors((e) => ({ ...e, clientEmail: undefined }))
+            }}
+            onPhone={(v) => {
+              setClientPhone(v)
+              if (clientErrors.clientPhone) setClientErrors((e) => ({ ...e, clientPhone: undefined }))
+            }}
+            errors={clientErrors}
+          />
+
+          <div>
+            <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.3em] text-[var(--text)]/45">
+              Payment method
+            </p>
+            <PaymentMethodPicker value={paymentMethod} onChange={setPaymentMethod} />
           </div>
 
           <motion.button
@@ -274,6 +311,19 @@ export function Booking() {
           <span className="font-extrabold uppercase tracking-widest text-[var(--text)]/45">Pay with </span>
           {paymentMethodLabel(paymentMethod)}
         </p>
+        {paymentMethod === 'stadium' && (
+          <p className="mt-2 rounded-lg border border-[var(--green)]/25 bg-[var(--green)]/10 px-3 py-2 text-xs text-[var(--text)]/75">
+            Pay at the stadium reception before your match. Bring this booking reference (QR) if asked.
+          </p>
+        )}
+        <div className="mt-3 space-y-1 rounded-lg border border-[var(--border)] bg-[var(--bg2)] px-3 py-2 text-xs text-[var(--text)]/70">
+          <p>
+            <span className="font-extrabold uppercase tracking-widest text-[var(--text)]/45">Booked by </span>
+            {clientFullName.trim()}
+          </p>
+          <p className="text-[var(--text)]/60">{clientEmail.trim()}</p>
+          <p className="text-[var(--text)]/60">{clientPhone.trim()}</p>
+        </div>
         <div className="relative mx-auto mt-6 flex h-40 w-40 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg2)]">
           <span className="font-mono text-xs text-[var(--text)]/40">QR</span>
           <motion.span

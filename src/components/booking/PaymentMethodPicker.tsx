@@ -20,9 +20,9 @@ const OPTIONS: {
     icon: '📱',
   },
   {
-    id: 'cash',
-    title: 'Pay at venue',
-    desc: 'Cash or POS on arrival',
+    id: 'stadium',
+    title: 'Pay at stadium',
+    desc: 'Desk before play — cash or card (POS)',
     icon: '🏟️',
   },
   {

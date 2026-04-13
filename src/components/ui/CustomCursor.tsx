@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { createPortal } from 'react-dom'
 
 const LAG = 0.12
 const TRAIL = 6
@@ -56,7 +57,7 @@ export function CustomCursor() {
       const t = e.target as HTMLElement
       if (
         t.closest(
-          'a,button,input,textarea,select,[data-cursor-hover],[role="button"]',
+          'a,button,input,textarea,select,label,[data-cursor-hover],[role="button"],[role="dialog"]',
         )
       ) {
         setHover(true)
@@ -89,8 +90,9 @@ export function CustomCursor() {
   const outerSize = hover ? 50 : 34
   const outerBorder = hover ? '1px solid rgba(0,200,255,0.95)' : '1px solid rgba(0,200,255,0.35)'
 
-  return (
-    <div className="pointer-events-none fixed inset-0 z-[9998]" aria-hidden>
+  /** Portal + high z-index: modals (10k) and loading (12k) sit in body; cursor was 9998 and hid behind them while body uses cursor:none */
+  const layer = (
+    <div className="pointer-events-none fixed inset-0 z-[16000]" aria-hidden>
       {trail.current.map((p, i) => (
         <div
           key={i}
@@ -131,4 +133,6 @@ export function CustomCursor() {
       />
     </div>
   )
+
+  return createPortal(layer, document.body)
 }

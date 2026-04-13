@@ -235,3 +235,46 @@ textarea {
   background: linear-gradient(var(--blue), var(--cyan));
   border-radius: 4px;
 }
+
+/* Preferences: reduced motion (synced from PreferencesSync) */
+html[data-reduced-motion] {
+  scroll-behavior: auto;
+}
+
+html[data-reduced-motion] .glitch-text {
+  animation: none;
+}
+
+html[data-reduced-motion] .logo-dot {
+  animation: none;
+  opacity: 1;
+}
+
+html[data-reduced-motion] .animate-float {
+  animation: none;
+}
+
+html[data-reduced-motion] .marquee-row,
+html[data-reduced-motion] .marquee-row-reverse {
+  animation: none;
+}
+
+html[data-reduced-motion] .cta-pulse {
+  animation: none;
+}
+
+html[data-reduced-motion] .hot-badge {
+  animation: none;
+  opacity: 1;
+}
+
+/* Compact vertical rhythm on key sections */
+html[data-layout='compact'] .home-hero {
+  padding-top: 5.5rem;
+}
+
+@media (min-width: 1024px) {
+  html[data-layout='compact'] .home-hero {
+    padding-top: 6rem;
+  }
+}

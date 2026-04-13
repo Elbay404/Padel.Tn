@@ -3,7 +3,7 @@ import { create } from 'zustand'
 export type ReservationStatus = 'confirmed' | 'cancelled'
 
 /** How the customer pays for the court booking */
-export type PaymentMethod = 'card' | 'wallet' | 'cash' | 'bank'
+export type PaymentMethod = 'card' | 'wallet' | 'stadium' | 'bank'
 
 export interface Reservation {
   id: string
@@ -15,6 +15,10 @@ export interface Reservation {
   players: number
   price: number
   paymentMethod: PaymentMethod
+  /** Booking holder — collected at checkout */
+  clientFullName: string
+  clientEmail: string
+  clientPhone: string
   status: ReservationStatus
   createdAt: number
 }

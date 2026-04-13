@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMagneticButton } from '../../hooks/useMagneticButton'
+import { PreferencesMenu } from './PreferencesMenu'
 
 const links = [
   { to: '/', label: 'Home' },
@@ -82,7 +83,8 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
+          <PreferencesMenu />
           <div
             ref={bookMag.ref}
             style={{ transform: `translate(${bookMag.offset.x}px, ${bookMag.offset.y}px)` }}
@@ -109,13 +111,15 @@ export function Navbar() {
           </div>
         </div>
 
-        <button
-          type="button"
-          className="relative z-[9001] flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg2)] md:hidden"
-          aria-label="Menu"
-          onClick={() => setOpen((o) => !o)}
-          data-cursor-hover
-        >
+        <div className="flex items-center gap-2 md:hidden">
+          <PreferencesMenu />
+          <button
+            type="button"
+            className="relative z-[9001] flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg2)]"
+            aria-label="Menu"
+            onClick={() => setOpen((o) => !o)}
+            data-cursor-hover
+          >
           <motion.span
             animate={open ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
             className="block h-0.5 w-6 bg-[var(--text)]"
@@ -128,7 +132,8 @@ export function Navbar() {
             animate={open ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
             className="block h-0.5 w-6 bg-[var(--text)]"
           />
-        </button>
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

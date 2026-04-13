@@ -67,6 +67,16 @@ export function MyReservations() {
                       </>
                     )}
                   </p>
+                  {(r.clientFullName || r.clientEmail || r.clientPhone) && (
+                    <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg2)] px-3 py-2 text-xs text-[var(--text)]/65">
+                      <p className="font-extrabold uppercase tracking-widest text-[var(--text)]/40">
+                        Guest / check-in
+                      </p>
+                      {r.clientFullName && <p className="mt-1 font-medium text-[var(--text)]/85">{r.clientFullName}</p>}
+                      {r.clientEmail && <p className="mt-0.5">{r.clientEmail}</p>}
+                      {r.clientPhone && <p className="mt-0.5">{r.clientPhone}</p>}
+                    </div>
+                  )}
                 </div>
                 <span className="rounded-full bg-[var(--green)]/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-[var(--green)]">
                   {r.status}

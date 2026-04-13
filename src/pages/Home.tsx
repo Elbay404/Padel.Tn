@@ -11,6 +11,7 @@ import { SplitHeading } from '../components/animations/SplitHeading'
 import { StatCounter } from '../components/home/StatCounter'
 import { courts } from '../data/courts'
 import { useMagneticButton } from '../hooks/useMagneticButton'
+import { usePreferencesStore } from '../store/usePreferencesStore'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -27,6 +28,7 @@ export function Home() {
   const cardsRef = useRef<HTMLDivElement>(null)
   const mag1 = useMagneticButton()
   const mag2 = useMagneticButton()
+  const compactLayout = usePreferencesStore((s) => s.compactLayout)
 
   useEffect(() => {
     const root = cardsRef.current
@@ -47,7 +49,11 @@ export function Home() {
 
   return (
     <main>
-      <section className="relative flex min-h-screen flex-col px-4 pb-16 pt-28 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:pt-32">
+      <section
+        className={`home-hero relative flex min-h-screen flex-col px-4 pb-16 md:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12 ${
+          compactLayout ? '' : 'pt-28 lg:pt-32'
+        }`}
+      >
         <div className="max-w-2xl flex-1">
           <Badge className="mb-6">Tunisia&apos;s #1 Padel Platform</Badge>
 
