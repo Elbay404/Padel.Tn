@@ -1,0 +1,178 @@
+export type CourtType = 'Indoor' | 'Outdoor'
+
+export interface Court {
+  id: string
+  name: string
+  type: CourtType
+  surface: string
+  indoor: boolean
+  price: number
+  amenities: string[]
+  bookedSlots: string[]
+  available: boolean
+  image: string
+  bookingPercent: number
+}
+
+export const courts: Court[] = [
+  {
+    id: '1',
+    name: 'Center Court Alpha',
+    type: 'Indoor',
+    surface: 'Artificial turf',
+    indoor: true,
+    price: 45,
+    amenities: ['AC', 'Showers', 'Parking', 'Pro shop'],
+    bookedSlots: ['09:00', '18:00'],
+    available: true,
+    image: '/courts/1.jpg',
+    bookingPercent: 72,
+  },
+  {
+    id: '2',
+    name: 'Skyline Indoor 2',
+    type: 'Indoor',
+    surface: 'Panoramic glass',
+    indoor: true,
+    price: 52,
+    amenities: ['LED lighting', 'Lounge', 'Cafe'],
+    bookedSlots: ['10:00', '11:00', '20:00'],
+    available: true,
+    image: '/courts/2.jpg',
+    bookingPercent: 88,
+  },
+  {
+    id: '3',
+    name: 'Coastal Outdoor A',
+    type: 'Outdoor',
+    surface: 'Sand base',
+    indoor: false,
+    price: 38,
+    amenities: ['Sea breeze', 'Night lights'],
+    bookedSlots: ['17:00'],
+    available: true,
+    image: '/courts/3.jpg',
+    bookingPercent: 45,
+  },
+  {
+    id: '4',
+    name: 'Thunder Bay',
+    type: 'Outdoor',
+    surface: 'Premium turf',
+    indoor: false,
+    price: 40,
+    amenities: ['Shade sails', 'Hydration'],
+    bookedSlots: [],
+    available: true,
+    image: '/courts/4.jpg',
+    bookingPercent: 30,
+  },
+  {
+    id: '5',
+    name: 'Neon Arena',
+    type: 'Indoor',
+    surface: 'Competition',
+    indoor: true,
+    price: 55,
+    amenities: ['Streaming cams', 'Sound system'],
+    bookedSlots: ['19:00', '21:00'],
+    available: true,
+    image: '/courts/5.jpg',
+    bookingPercent: 95,
+  },
+  {
+    id: '6',
+    name: 'Harbor Court 6',
+    type: 'Outdoor',
+    surface: 'Hybrid',
+    indoor: false,
+    price: 36,
+    amenities: ['Locker rooms'],
+    bookedSlots: ['08:00'],
+    available: true,
+    image: '/courts/6.jpg',
+    bookingPercent: 55,
+  },
+  {
+    id: '7',
+    name: 'Midnight Session',
+    type: 'Indoor',
+    surface: 'Pro-grade',
+    indoor: true,
+    price: 48,
+    amenities: ['24h access', 'Security'],
+    bookedSlots: ['22:00', '23:00'],
+    available: true,
+    image: '/courts/7.jpg',
+    bookingPercent: 78,
+  },
+  {
+    id: '8',
+    name: 'Sunset Strip',
+    type: 'Outdoor',
+    surface: 'Clay hybrid',
+    indoor: false,
+    price: 42,
+    amenities: ['Sunset views'],
+    bookedSlots: ['18:00', '19:00'],
+    available: true,
+    image: '/courts/8.jpg',
+    bookingPercent: 62,
+  },
+  {
+    id: '9',
+    name: 'Icebox Indoor',
+    type: 'Indoor',
+    surface: 'Climate controlled',
+    indoor: true,
+    price: 50,
+    amenities: ['Cryo lounge', 'Parking'],
+    bookedSlots: ['12:00'],
+    available: true,
+    image: '/courts/9.jpg',
+    bookingPercent: 66,
+  },
+  {
+    id: '10',
+    name: 'Dune Run',
+    type: 'Outdoor',
+    surface: 'Desert spec',
+    indoor: false,
+    price: 34,
+    amenities: ['Wind screens'],
+    bookedSlots: [],
+    available: true,
+    image: '/courts/10.jpg',
+    bookingPercent: 22,
+  },
+  {
+    id: '11',
+    name: 'Championship Row',
+    type: 'Indoor',
+    surface: 'FIP ready',
+    indoor: true,
+    price: 60,
+    amenities: ['Umpire booth', 'Spectators'],
+    bookedSlots: ['16:00', '17:00', '18:00'],
+    available: true,
+    image: '/courts/11.jpg',
+    bookingPercent: 91,
+  },
+  {
+    id: '12',
+    name: 'Lagoon View',
+    type: 'Outdoor',
+    surface: 'Soft turf',
+    indoor: false,
+    price: 39,
+    amenities: ['Poolside cafe'],
+    bookedSlots: ['15:00'],
+    available: false,
+    image: '/courts/12.jpg',
+    bookingPercent: 100,
+  },
+]
+
+export function getCourtById(id: string) {
+  return courts.find((c) => c.id === id)
+}

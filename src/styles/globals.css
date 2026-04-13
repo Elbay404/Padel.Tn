@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-heading: 'Oxanium', system-ui, sans-serif;
+  --font-body: 'Rajdhani', system-ui, sans-serif;
+}
+
+:root {
+  --bg: #020b18;
+  --bg2: #040f1f;
+  --card: #071628;
+  --blue: #0066ff;
+  --cyan: #00c8ff;
+  --orange: #ff6b00;
+  --green: #00ff88;
+  --border: #0a2545;
+  --text: #eff8ff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  letter-spacing: 0.06em;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+a,
+button,
+[role='button'],
+input,
+select,
+textarea {
+  cursor: none;
+}
+
+@media (pointer: coarse) {
+  a,
+  button,
+  [role='button'],
+  input,
+  select,
+  textarea {
+    cursor: auto;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Light structural grid (pairs with DynamicBackground — no grain) */
+.bg-app-grid {
+  background-color: transparent;
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(0, 102, 255, 0.035) 0,
+      rgba(0, 102, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 60px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 102, 255, 0.035) 0,
+      rgba(0, 102, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+}
+
+/* Float orbs */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Glitch on DOMINATE */
+@keyframes glitch-clip {
+  0%,
+  90%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+  91% {
+    clip-path: inset(10% 0 60% 0);
+  }
+  92% {
+    clip-path: inset(40% 0 20% 0);
+  }
+  93% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.glitch-text {
+  animation: glitch-clip 4s infinite;
+}
+
+/* Logo dot blink */
+@keyframes logo-blink {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 12px var(--cyan), 0 0 28px rgba(0, 200, 255, 0.45);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 6px var(--cyan);
+  }
+}
+
+.logo-dot {
+  animation: logo-blink 2s ease-in-out infinite;
+}
+
+/* Marquee */
+.marquee-row {
+  display: flex;
+  width: max-content;
+  animation: marquee-l 40s linear infinite;
+}
+
+.marquee-row-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-r 45s linear infinite;
+}
+
+.marquee-track:hover .marquee-row,
+.marquee-track:hover .marquee-row-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-l {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-r {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* CTA pulse */
+@keyframes cta-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.cta-pulse {
+  animation: cta-pulse 2s ease-in-out infinite;
+}
+
+.cta-pulse:hover {
+  animation: none;
+}
+
+/* Hot badge blink */
+@keyframes hot-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.hot-badge {
+  animation: hot-blink 1.2s ease-in-out infinite;
+}
+
+/* Ripple (button inner) */
+@keyframes ripple-expand {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg2);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--blue), var(--cyan));
+  border-radius: 4px;
+}
